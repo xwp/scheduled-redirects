@@ -1,0 +1,37 @@
+{
+	"name": "scheduled-redirects",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Schedule activation/deactivation of Redirection Plugin redirects with WPVIP cache purging",
+	"author": "XWP <engage@xwp.co>",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://github.com/xwp/scheduled-redirects",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/xwp/scheduled-redirects.git"
+	},
+	"scripts": {
+		"wp-env": "wp-env",
+		"start": "wp-env start",
+		"stop": "wp-env stop",
+		"destroy": "wp-env destroy",
+		"clean": "wp-env clean",
+		"logs": "wp-env logs",
+		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/scheduled-redirects vendor/bin/phpunit",
+		"test:php:watch": "npm run test:php -- --watch",
+		"lint:php": "composer lint",
+		"lint:php:fix": "composer lint:fix",
+		"phpstan": "composer phpstan",
+		"lint:js": "eslint assets/js/",
+		"lint:js:fix": "eslint assets/js/ --fix",
+		"lint": "npm run lint:php",
+		"test": "npm run test:php"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^10.0.0",
+		"eslint": "^8.57.0"
+	},
+	"engines": {
+		"node": ">=20.0.0"
+	}
+}

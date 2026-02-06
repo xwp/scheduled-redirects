@@ -1,0 +1,56 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 5
+
+    paths:
+        - scheduled-redirects.php
+        - includes/
+        - views/
+        - uninstall.php
+
+    excludePaths:
+        - vendor/
+        - node_modules/ (?)
+        - tests/
+
+    bootstrapFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+
+    # Treat PHPDoc types as uncertain for runtime checks.
+    treatPhpDocTypesAsCertain: false
+
+    # Ignore errors for external plugin dependencies
+    ignoreErrors:
+        # Red_Item is from Redirection plugin.
+        -
+            message: '#Red_Item#'
+            reportUnmatched: false
+        # Red_Module is from Redirection plugin.
+        -
+            message: '#Red_Module#'
+            reportUnmatched: false
+        # Redirect_Cache is from Redirection plugin (optional).
+        -
+            message: '#Redirect_Cache#'
+            reportUnmatched: false
+        # WP_Plugin_Dependencies may not exist in older WP versions.
+        -
+            message: '#WP_Plugin_Dependencies#'
+            reportUnmatched: false
+        # Plugin constants defined at runtime.
+        -
+            message: '#Constant SCHEDULED_REDIRECTS_\w+ not found#'
+            reportUnmatched: false
+        # Template variable may be undefined in isolated analysis.
+        -
+            message: '#Variable \$\w+ might not be defined#'
+            path: views/admin-page.php
+            reportUnmatched: false
+        # Action Scheduler functions are checked at runtime via function_exists().
+        # PHPStan doesn't have stubs for these, so it incorrectly flags the check as always false.
+        -
+            message: '#If condition is always false#'
+            path: scheduled-redirects.php
+            reportUnmatched: false

@@ -1,0 +1,36 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# WordPress environment
+/.wp-env/
+
+# Lock files
+package-lock.json
+
+# Logs
+*.log
+debug.log
+
+# Cache files
+.phpcs-cache
+.phpunit.result.cache
+.phpunit.cache/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+/build/
+/dist/
+
+# Test coverage
+/coverage/

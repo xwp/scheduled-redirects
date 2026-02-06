@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<ruleset name="Scheduled Redirects Coding Standards">
+	<description>PHPCS ruleset for Scheduled Redirects plugin.</description>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg name="parallel" value="8"/>
+	<arg value="sp"/><!-- Show sniff codes and progress -->
+
+	<!-- PHP 8.4+ compatibility -->
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="8.4-"/>
+
+	<!--
+	Prevent errors caused by WordPress Coding Standards not supporting PHP 8.0+.
+	See https://github.com/WordPress/WordPress-Coding-Standards/issues/2035
+	-->
+	<ini name="error_reporting" value="E_ALL &#38; ~E_DEPRECATED"/>
+
+	<!-- WordPress VIP Go standards -->
+	<rule ref="WordPress-VIP-Go"/>
+
+	<!-- WordPress core standards -->
+	<rule ref="WordPress">
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax.Found"/><!-- We enforce short syntax -->
+		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
+		<exclude name="PSR2.Classes.PropertyDeclaration.Underscore"/>
+		<exclude name="Universal.CodeAnalysis.ConstructorDestructorReturn.ReturnValueFound"/>
+		<exclude name="Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed"/><!-- Expected for filters and hooks -->
+		<exclude name="Universal.Operators.DisallowShortTernary.Found"/>
+	</rule>
+
+	<!-- Enforce short array syntax -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax.Found">
+		<type>warning</type>
+	</rule>
+
+	<!-- Slevomat Coding Standard rules for code quality -->
+	<!-- Alphabetically sort use statements -->
+	<rule ref="SlevomatCodingStandard.Namespaces.AlphabeticallySortedUses">
+		<properties>
+			<property name="caseSensitive" value="false"/>
+		</properties>
+	</rule>
+
+	<!-- Enforce proper spacing between use statements -->
+	<rule ref="SlevomatCodingStandard.Namespaces.UseSpacing">
+		<properties>
+			<property name="linesCountBeforeFirstUse" value="1"/>
+			<property name="linesCountBetweenUseTypes" value="0"/>
+			<property name="linesCountAfterLastUse" value="1"/>
+		</properties>
+	</rule>
+
+	<!-- Require static closures when $this is not used -->
+	<rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
+
+	<!-- Files to check -->
+	<file>scheduled-redirects.php</file>
+	<file>includes/</file>
+	<file>views/</file>
+	<file>uninstall.php</file>
+
+	<!-- Exclude paths -->
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+</ruleset>

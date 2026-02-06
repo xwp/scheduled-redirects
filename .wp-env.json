@@ -1,0 +1,28 @@
+{
+	"core": "WordPress/WordPress#6.7",
+	"phpVersion": "8.4",
+	"port": 8889,
+	"testsPort": 8890,
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/redirection.5.6.1.zip",
+		"."
+	],
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": true,
+		"SCRIPT_DEBUG": true
+	},
+	"mappings": {
+		"wp-content/plugins/scheduled-redirects": "."
+	},
+	"env": {
+		"tests": {
+			"phpVersion": "8.4",
+			"config": {
+				"WP_DEBUG": true,
+				"WP_DEBUG_LOG": true
+			}
+		}
+	}
+}
