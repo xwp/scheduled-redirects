@@ -44,7 +44,7 @@ Built by [XWP](https://xwp.co) for WordPress VIP environments.
 
 = Requirements =
 
-* WordPress 6.0 or higher
+* WordPress 6.5 or higher
 * PHP 8.4 or higher
 * [Redirection Plugin](https://wordpress.org/plugins/redirection/) (must be active)
 * Action Scheduler 3.8+ (bundled via Composer)
