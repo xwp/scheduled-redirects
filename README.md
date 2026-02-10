@@ -17,6 +17,14 @@ A WordPress plugin that adds scheduled activation/deactivation functionality to 
 
 ## Installation
 
+### Composer (Recommended)
+
+```bash
+composer require xwp/scheduled-redirects
+```
+
+### Manual
+
 1. Run `composer install --no-dev`
 2. Upload to `/wp-content/plugins/`
 3. Activate Redirection plugin
